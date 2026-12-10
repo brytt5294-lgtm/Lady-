@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Kalam", cursive;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  --color-background: oklch(16% 0.004 286);
+  --color-foreground: oklch(97% 0.005 80);
+  --color-card: oklch(21% 0.005 286);
+  --color-card-foreground: oklch(97% 0.005 80);
+  --color-primary: oklch(93% 0.035 75);
+  --color-primary-foreground: oklch(34% 0.075 55);
+  --color-secondary: oklch(26% 0.006 286);
+  --color-secondary-foreground: oklch(97% 0.005 80);
+  --color-muted: oklch(25% 0.006 286);
+  --color-muted-foreground: oklch(72% 0.01 80);
+  --color-accent: oklch(72% 0.11 290);
+  --color-accent-foreground: oklch(16% 0.004 286);
+  --color-border: oklch(100% 0 0 / 0.1);
+  --color-input: oklch(100% 0 0 / 0.16);
+  --color-cream: oklch(93% 0.035 75);
+  --color-gold: oklch(55% 0.1 60);
+  --color-espresso: oklch(34% 0.075 55);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #141417 !important;
+    color: #f7f4ef !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
